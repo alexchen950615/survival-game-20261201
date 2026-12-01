@@ -1,45 +1,55 @@
-# Embervale — Survive the Long Night
+# Embervale
 
-An original top-down 2D survival game in plain vanilla JavaScript on canvas.
-No libraries, no network requests, no build step: open `game/index.html` in a
-desktop browser and play.
+An original top-down 2D survival game, written in vanilla JavaScript on
+canvas — no libraries, no network requests. You wake in a pine valley with
+nothing. Gather wood, stone, berries and fiber; build a campfire and a
+lean-to; keep your health, hunger and warmth up; and when night falls, the
+gloom wolves come out of the dark. A lit campfire makes them pace its glow
+instead of closing in.
 
 ## How to play
 
-- **WASD / arrows** — move. **Mouse** — aim. **Click** — chop a tree, mine a
-  rock, pick berries, gather fiber; with a spear, thrust at a wolf.
-- **E** — eat berries. **C** — open the craft panel (keys 1–5 or click).
-  **F** — light / douse your torch. **P** — pause. **M** — mute. **R** —
-  restart after the vale claims you.
+- **WASD / arrows** — move
+- **E** (hold, or click a nearby node) — gather wood, stone, berries, fiber
+- **C** — open the crafting panel (**1–5** or click to craft)
+- **Q** — eat a berry
+- **F** — feed or relight a nearby campfire (costs 1 wood)
+- **Space** — strike with a wooden spear
+- **P** — pause · **R** — try again after the valley keeps you
 
-## The rules
+## The day
 
-- Gather **wood, stone, berries and fiber** from the vale.
-- Craft a **campfire** (5 wood + 3 stone), a **lean-to shelter** (8 wood +
-  4 fiber), a **torch** (1 wood + 1 fiber), a **wooden spear** (3 wood +
-  1 stone) and **berry stew** (3 berries, cooked at a campfire).
-- Watch **health, hunger and warmth**. A full day is 150 seconds; at night
-  the cold bites and **gloom wolves** hunt — they circle your campfire's
-  light and bolt at dawn. Rain makes you colder; a shelter slowly heals you.
+One full cycle lasts 150 seconds: morning fog, a working day, dusk, then a
+night of wolves. Rain comes and goes and chills you faster. Warmth drains
+at night and returns near a lit campfire, under a lean-to roof, or with a
+torch in hand. Hunger falls steadily; berries help, a berry stew cooked at
+a campfire helps more. When hunger or warmth hits zero, health follows.
+
+## Run it
+
+```sh
+node serve.ts
+```
+
+then open http://localhost:8080 in a desktop browser.
+
+## Hand in
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+`main.ts` copies `game/` and `screenshots/` to the output directory and
+writes `dossier.json` with the kit's `buildDossier`.
 
 ## Screenshots
 
-`1-day.jpg` (cover) — midday at camp; `2-night.jpg` — night by the fire;
-`3-gather.jpg` — chopping a tree; `4-craft.jpg` — the craft panel in the
-rain at dusk. All four are real renders of this game's own code, taken in
-headless Chromium with `?shot=day|night|gather|craft`.
-
-## Layout
-
-- `game/` — the playable game: `index.html` + `src/*.js` (one job per file:
-  `config`, `random`, `world`, `player`, `crafting`, `wolves`, `input`,
-  `audio`, `render`, `shots`, `main`).
-- `screenshots/` — the four screenshots above.
-- `main.ts` — the make.fun hand-in program: copies `game/` and
-  `screenshots/` to `/output` and writes `/output/dossier.json`.
-- `vendor/makefun-game.ts` — the kit's library, unchanged.
-- `serve.ts` — `node serve.ts` serves the game at http://localhost:8080.
+The four images under `screenshots/` are real renders of this code in
+headless Chromium (1280×720): a day cover, a night at the campfire, a
+gathering moment, and the crafting panel open in the rain at dusk. They
+were staged with the game's own `?shot=day|night|gather|craft` setups,
+which arrange live game state — nothing is edited or composited.
 
 ## License
 
-MIT. An original game — no borrowed art, names, characters or music.
+MIT. See `LICENSE`.
